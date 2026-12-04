@@ -55,6 +55,7 @@ const terms: GlossaryTerm[] = [
       "Exempel: rimfrost-process-vah (vah.bpmn) och rimfrost-process-vab (vab.bpmn).",
       "Startas av workflow med ett meddelande på Kafka (kontraktet rimfrost-process-asyncapi, kanalerna handlaggning.requests och handlaggning.responses).",
       "Anropar regler via processteg, rimfrost-regel-…-subprocess. Processens läge sparas i Postgres.",
+      "Processen skickar med handlaggningInstanceBaseUrl i regelförfrågan — bas-URL:en till handläggningsinstansen som regelservicen använder för att hämta handläggningsinformation. Alla regeltyper (maskinell, manuell, komplettering, kommunicering) tar emot den på samma sätt.",
     ],
     link: { href: "#resan", text: "Ett ärendes resa" },
   },
@@ -65,6 +66,7 @@ const terms: GlossaryTerm[] = [
       "Grund: rimfrost-framework-regel. Frågan och svaret följer kontraktet rimfrost-framework-regel-asyncapi (regel.requests och regel.responses).",
       "Varje regel har en egen topic per riktning, t.ex. rtf-maskinell-requests och rtf-maskinell-responses.",
       "Regelns inställningar, som lagrum och uppgiftens text, står i src/main/resources/config.yaml i regelns repo.",
+      "Förfrågan innehåller handlaggningInstanceBaseUrl — bas-URL:en till handläggningsinstansen som regelservicen använder för att hämta handläggningsinformation. Gäller alla regeltyper: maskinell, manuell, komplettering och kommunicering.",
     ],
     link: { href: "#regler", text: "Maskinellt och manuellt" },
   },
@@ -112,6 +114,15 @@ const terms: GlossaryTerm[] = [
     details: [
       "Grund: rimfrost-framework-regel-kommunicering. Exempelprocessen VAH använder rimfrost-regel-kommunicering med vy och BFF (…-fe, …-bff) och processteget rimfrost-regel-kommunicering-subprocess.",
       "Kundens svar registreras med PATCH /kommuniceringsutfall/{handlaggningId} (rimfrost-framework-regel-kommuniceringsutfall-openapi): KundAccepterat, NekatBestridande eller AccepteratBestridande.",
+    ],
+    link: { href: "#regler", text: "Maskinellt och manuellt" },
+  },
+  {
+    term: "handlaggningInstanceBaseUrl",
+    definition: "Bas-URL:en till handläggningsinstansen, skickad med i regelförfrågan. Regelservicen använder den för att hämta handläggningsinformation utan att behöva känna till tjänstens interna adress.",
+    details: [
+      "Ingår i RegelRequestMessage (rimfrost-framework-regel-asyncapi) för alla regeltyper: maskinell, manuell, komplettering och kommunicering.",
+      "Konfigureras av processen när den skickar förfrågan till regeln — regelservicen läser den och gör ett REST-anrop mot handläggningsinstansen.",
     ],
     link: { href: "#regler", text: "Maskinellt och manuellt" },
   },
