@@ -8,6 +8,9 @@
   maskinella och manuella regler, uppgiftens liv i OUL, handläggarens vy, integration, nuläge och arbetssätt.
 - **GUIDE-FR-01.3** Guiden ska innehålla en repo-karta som går att filtrera på sort och söka i.
 - **GUIDE-FR-01.4** Guiden ska innehålla en sökbar ordlista.
+- **GUIDE-FR-01.5** Guiden ska beskriva hur ett team bygger en ny manuell regel, komplettering eller kommunicering
+  från mallarna: vilka repon som behövs, i vilken ordning, vilket kontrakt varje del implementerar, och vad som måste
+  stämma överens mellan dem.
 
 ### GUIDE-FR-02 — Navigering och sökning
 
