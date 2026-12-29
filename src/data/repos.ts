@@ -160,6 +160,7 @@ export const repos: Repo[] = [
   { name: "template-referensdata-erbjudande", category: "drift", description: "Mall för uppslag av namn på erbjudanden." },
   { name: "template-micro-fe", category: "drift", description: "Mall för en ny regelvy." },
   { name: "template-micro-fe-bff", category: "drift", description: "Mall för en ny BFF." },
+  { name: "template-micro-fe-bff-openapi", category: "drift", description: "Mall för anropen från en vy till dess BFF." },
   { name: "kubernetes", category: "drift", description: "Kör hela Rimfrost lokalt, med demodata och helhetstester." },
   { name: "guide", category: "drift", description: "Den här guiden." },
 ];

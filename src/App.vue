@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TableOfContents from "./components/TableOfContents.vue";
 import TopBar from "./components/TopBar.vue";
+import BuildTaskSection from "./sections/BuildTaskSection.vue";
 import CaseFlowSection from "./sections/CaseFlowSection.vue";
 import GlossarySection from "./sections/GlossarySection.vue";
 import HeroSection from "./sections/HeroSection.vue";
@@ -28,6 +29,7 @@ import WayOfWorkingSection from "./sections/WayOfWorkingSection.vue";
       <TaskLifecycleSection />
       <PortalSection />
       <IntegrationSection />
+      <BuildTaskSection />
       <StatusSection />
       <RepoMapSection />
       <GlossarySection />
